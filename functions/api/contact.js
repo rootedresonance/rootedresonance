@@ -31,7 +31,7 @@ const SITE = 'rootedresonancetherapy.com';
 const PHONE = '513-497-8595';
 const PHONE_TEL = '+15134978595';
 // The address the site itself shows visitors. Inquiries go to TO_EMAIL.
-const PRACTICE_EMAIL = 'rootedresonancetherapy@gmail.com';
+const PRACTICE_EMAIL = 'annie@rootedresonancetherapy.com';
 const LOGO = `https://${SITE}/media/logo-full.png`;
 
 // Values match the <option> text on /contact exactly.
