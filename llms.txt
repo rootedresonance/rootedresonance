@@ -25,6 +25,10 @@ Overview: /framework
 - Online therapy: both therapies are by telehealth for residents of Ohio, Arizona and Colorado, with
   the accepted insurance list. /online-therapy
 - Queer, kink and poly affirming therapy: what that means in practice with Annie. /queer-kink-affirming-therapy
+- Therapy for people pleasing: for people who learned to earn love by adapting, and the somatic and
+  relational work Annie does with it. /people-pleasing-therapy
+- Neurodivergent affirming therapy: masking treated as an adaptation, by telehealth in the same three states.
+  /neurodivergent-affirming-therapy
 
 ## Wellness and education (nationwide, not psychotherapy)
 - Sound Healing, $60 for 60 minutes, currently in person. Rest, regulation and integration without needing to talk. /sound-healing
