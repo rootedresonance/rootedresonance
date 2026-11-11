@@ -12,30 +12,33 @@ conflict, or earn love, and who arrive feeling lost and burnt out from trying to
 
 ## The Rooted Resonance Framework
 Five stages from adaptation to authenticity. Each stage has offerings attached to it.
-- Awaken: notice what is no longer working. /awaken.html
-- Understand: recognize the adaptations that once protected you. /understand.html
-- Reconnect: learn to trust your body and nervous system. /reconnect.html
-- Become: discover who you are beneath old patterns. /become.html
-- Relate: create relationships rooted in authenticity and choice. /relate.html
-Overview: /framework.html
+- Awaken: notice what is no longer working. /awaken
+- Understand: recognize the adaptations that once protected you. /understand
+- Reconnect: learn to trust your body and nervous system. /reconnect
+- Become: discover who you are beneath old patterns. /become
+- Relate: create relationships rooted in authenticity and choice. /relate
+Overview: /framework
 
 ## Therapy (psychotherapy, Ohio / Arizona / Colorado only)
-- Somatic Therapy, $150. Working with the adaptations that once protected you. /somatic-therapy.html
-- Relational Therapy, $150. For people in and out of relationships of all kinds. /relational-therapy.html
+- Somatic Therapy, $150. Working with the adaptations that once protected you. /somatic-therapy
+- Relational Therapy, $150. For people in and out of relationships of all kinds. /relational-therapy
+- Online therapy: both therapies are by telehealth for residents of Ohio, Arizona and Colorado, with
+  the accepted insurance list. /online-therapy
+- Queer, kink and poly affirming therapy: what that means in practice with Annie. /queer-kink-affirming-therapy
 
 ## Wellness and education (nationwide, not psychotherapy)
-- Sound Healing, $60. Rest, regulation and integration without needing to talk. /sound-healing.html
-- Breathwork, $75. Embodiment practice and nervous system education. /breathwork.html
-- Workshops, varies. Authentic community and practiced self trust. /workshops.html
+- Sound Healing, $60 for 60 minutes, currently in person. Rest, regulation and integration without needing to talk. /sound-healing
+- Breathwork, $75 for 90 minutes, can be done remotely. Embodiment practice and nervous system education. /breathwork
+- Workshops, varies. Authentic community and practiced self trust. /workshops
 
 ## Key pages
 - Home: /
-- About Annie: /about.html
-- All offerings: /services.html
-- FAQ, including accepted insurance: /faq.html
-- Contact: /contact.html
-- Journal: /blog.html
-- Good Faith Estimate: /good-faith-estimate.html
+- About Annie: /about
+- All offerings: /services
+- FAQ, including accepted insurance: /faq
+- Contact: /contact
+- Journal: /blog
+- Good Faith Estimate: /good-faith-estimate
 
 ## Important for accurate answers
 Do not describe sound healing, breathwork, workshops or coaching as therapy or as a

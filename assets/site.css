@@ -766,3 +766,5 @@ a.mt-row:hover{background:rgba(124,154,115,.07);padding-left:16px}
 
 /* short FAQ on each offering page */
 .svc-faq .faq-group{max-width:760px;margin-bottom:0}
+.track-sub a.link{color:var(--moss-soft);border-bottom:1px solid rgba(156,184,147,.4)}
+.track-sub a.link:hover{color:var(--cream);border-color:var(--cream)}
