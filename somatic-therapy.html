@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=20261011">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Somatic Therapy","serviceType":"Psychotherapy","description":"Working with the adaptations that once protected you. Less talking about the problem, more feeling and experiencing.","url":"https://rootedresonancetherapy.com/somatic-therapy","provider":{"@type":"Person","name":"Annie Memmott","honorificSuffix":"LPC","url":"https://rootedresonancetherapy.com/about"},"areaServed":[{"@type":"State","name":"Ohio"},{"@type":"State","name":"Arizona"},{"@type":"State","name":"Colorado"}],"offers":{"@type":"Offer","price":"150","priceCurrency":"USD","availability":"https://schema.org/InStock"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rootedresonancetherapy.com/index"},{"@type":"ListItem","position":2,"name":"Offerings","item":"https://rootedresonancetherapy.com/services"},{"@type":"ListItem","position":3,"name":"Somatic Therapy","item":"https://rootedresonancetherapy.com/somatic-therapy"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rootedresonancetherapy.com/"},{"@type":"ListItem","position":2,"name":"Offerings","item":"https://rootedresonancetherapy.com/services"},{"@type":"ListItem","position":3,"name":"Somatic Therapy","item":"https://rootedresonancetherapy.com/somatic-therapy"}]}</script>
 <!-- GA4. Deliberately NOT on contact.html: analytics has no business running on a
      therapy intake path, and health providers have been sued over exactly that. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HSWJBTKQK3"></script>
@@ -125,7 +125,7 @@
 <li>People who have been in therapy before and left with excellent insight and unchanged behavior.</li>
 <li>People carrying developmental or relational trauma that predates language.</li>
 <li>Chronic anxiety, freeze, shutdown, or a nervous system stuck on high alert.</li>
-<li>Anyone who intellectualizes as a first defence, and knows they are doing it.</li>
+<li>Anyone who intellectualizes as a first defense, and knows they are doing it.</li>
 <li>LGBTQIA+, neurodivergent, kinky, and ethically non monogamous clients who want a therapist who does not need the basics explained.</li>
 </ul>
 <h3>What a session looks like</h3>
@@ -198,7 +198,7 @@ if(nl){nl.addEventListener('click',function(e){
   const h=a.getAttribute('href')||'', i=h.indexOf('#');
   if(i<0) return;
   const here=location.pathname.split('/').pop()||'index.html';
-  if(i>0 && h.slice(0,i)!==here) return;          // different page, let it navigate
+  if(i>0 && h.slice(0,i)!==here) return;          // different page, let it load
   const target=document.getElementById(h.slice(i+1));
   if(!target) return;
   e.preventDefault();

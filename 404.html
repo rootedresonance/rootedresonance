@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Off the path | Rooted Resonance</title>
-<link rel="canonical" href="https://rootedresonancetherapy.com/404">
+<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rooted Resonance">
 <meta property="og:title" content="Off the path | Rooted Resonance">
@@ -235,7 +235,7 @@ if(nl){nl.addEventListener('click',function(e){
   const h=a.getAttribute('href')||'', i=h.indexOf('#');
   if(i<0) return;
   const here=location.pathname.split('/').pop()||'index.html';
-  if(i>0 && h.slice(0,i)!==here) return;          // different page, let it navigate
+  if(i>0 && h.slice(0,i)!==here) return;          // different page, let it load
   const target=document.getElementById(h.slice(i+1));
   if(!target) return;
   e.preventDefault();
