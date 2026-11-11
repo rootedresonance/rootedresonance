@@ -54,6 +54,14 @@ RELATED_DEFAULT = ('Annie Memmott, LPC, offers <a class="link" href="/somatic-th
                    '<a class="link" href="/relational-therapy">relational therapy</a> by telehealth in '
                    'Ohio, Arizona and Colorado. <a class="link" href="/contact">Reach out</a> to start '
                    'with a short conversation.')
+# A post can override its stage pointer when a closer match exists.
+RELATED_BY_SLUG = {
+    "boundaries-are-not-walls": ('If saying no still feels like betrayal, that is the ground we cover in '
+                                 '<a class="link" href="/people-pleasing-therapy">therapy for people pleasing</a>, '
+                                 'and in <a class="link" href="/relational-therapy">relational therapy</a> when it is '
+                                 'happening inside a relationship. Both are by telehealth for residents of Ohio, '
+                                 'Arizona and Colorado. <a class="link" href="/workshops">Workshops</a> are open to anyone.'),
+}
 SERVICE_CRUMB = {"Understand": ("Somatic Therapy", "somatic-therapy"),
                  "Become": ("Somatic Therapy", "somatic-therapy"),
                  "Reconnect": ("Sound Healing", "sound-healing"),
@@ -273,7 +281,7 @@ def build_post(p):
                    '      <div class="k">%s</div>\n      <p>%s</p>\n    </div>'
                    % (esc(p['endnoteTitle']), esc(p['endnoteBody'])))
     related = ('\n\n    <p class="related">%s</p>'
-               % RELATED.get(p.get('stage', ''), RELATED_DEFAULT))
+               % RELATED_BY_SLUG.get(p['slug'], RELATED.get(p.get('stage', ''), RELATED_DEFAULT)))
     article = ('<article>\n  <div class="wrap col">\n%s%s%s\n  </div>\n</article>'
                % (render_body(p['content']), endnote, related))
     s = re.sub(r'<article>.*?</article>', lambda _: article, s, flags=re.S)
