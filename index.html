@@ -21,18 +21,18 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/media/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0C1210">
+<meta name="theme-color" content="#121A17">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0C1210;
-  --ink-2:#16211B;
-  --ink-3:#1F2C25;--ink-4:#28382E;
+  --ink:#121A17;
+  --ink-2:#19251F;
+  --ink-3:#212F28;--ink-4:#2A3A30;
   --cream:#EEEBE0;
-  --cream-dim:rgba(238,235,224,.72);
-  --cream-faint:rgba(238,235,224,.6);
+  --cream-dim:rgba(238,235,224,.78);
+  --cream-faint:rgba(238,235,224,.68);
   --moss:#7C9A73;
   --moss-soft:#9CB893;
   --forest:#3C5145;
@@ -41,6 +41,7 @@
   --sage:#8D9E86;
   --gold:#D8B584;
   --rule:rgba(238,235,224,.17);
+  --ink-rgb:18,26,23;--ink-hi:#18231E;--cream-body:rgba(238,235,224,.88);--field-line:rgba(238,235,224,.4);--moss-deep:#4F6448;
   --display:'Cormorant Garamond',Georgia,serif;
   --body:'Jost',system-ui,sans-serif;
 }
@@ -68,7 +69,7 @@ nav{
   display:flex;align-items:center;justify-content:space-between;
   padding:26px 40px;transition:background .5s,padding .5s,backdrop-filter .5s;
 }
-nav.solid{background:rgba(12,18,16,.9);backdrop-filter:blur(18px);padding:16px 40px;border-bottom:1px solid var(--rule)}
+nav.solid{background:rgba(var(--ink-rgb),.9);backdrop-filter:blur(18px);padding:16px 40px;border-bottom:1px solid var(--rule)}
 .mark{display:inline-flex;align-items:center;gap:13px;font-family:var(--display);
   font-size:21px;letter-spacing:.16em;text-transform:uppercase}
 .mark .glyph{height:40px;width:auto;flex:none;display:block;
@@ -98,8 +99,8 @@ nav.solid .mark .glyph{height:32px}
 .hero-veil{
   position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
-    linear-gradient(90deg,var(--ink) 0%,rgba(12,18,16,.9) 34%,rgba(12,18,16,.44) 68%,rgba(12,18,16,.72) 100%),
-    linear-gradient(180deg,rgba(12,18,16,.94) 0%,rgba(12,18,16,.18) 26%,rgba(12,18,16,.3) 62%,var(--ink) 100%);
+    linear-gradient(90deg,var(--ink) 0%,rgba(var(--ink-rgb),.9) 34%,rgba(var(--ink-rgb),.44) 68%,rgba(var(--ink-rgb),.72) 100%),
+    linear-gradient(180deg,rgba(var(--ink-rgb),.94) 0%,rgba(var(--ink-rgb),.18) 26%,rgba(var(--ink-rgb),.3) 62%,var(--ink) 100%);
 }
 @media(prefers-reduced-motion:reduce){.hero-vid{display:none}}
 
@@ -344,14 +345,14 @@ footer{border-top:1px solid var(--rule);padding:56px 0 44px}
 
 /* --- mobile: drop the effects that make iOS run out of memory --- */
 @media(max-width:1000px){
-  nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,18,16,.97)}
-  .navlinks{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0C1210}
+  nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(var(--ink-rgb),.97)}
+  .navlinks{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ink)}
   .rings{display:none}
   .hero-vid{transform:none}
   .hero{min-height:auto}
 }
 </style>
-<link rel="stylesheet" href="assets/site.css?v=20261111">
+<link rel="stylesheet" href="assets/site.css?v=20261111b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["ProfessionalService","MedicalBusiness"],"@id":"https://rootedresonancetherapy.com/#practice","name":"Rooted Resonance Coaching & Therapy","alternateName":"Rooted Resonance","url":"https://rootedresonancetherapy.com/","image":"https://rootedresonancetherapy.com/media/logo-full.png","logo":"https://rootedresonancetherapy.com/media/logo-full.png","telephone":"+1-513-497-8595","email":"rebelhealerannie@gmail.com","sameAs":["https://www.instagram.com/rebelhealerannie/"],"slogan":"Become yourself. Transform everything.","description":"Somatic and relational therapy with Annie Memmott, LPC, licensed in Ohio, Arizona and Colorado. Sound healing, breathwork and workshops available nationwide. Queer, ethically non monogamous, kink and sex positive, neurodivergent affirming.","founder":{"@type":"Person","name":"Annie Memmott","honorificSuffix":"LPC","jobTitle":"Licensed Professional Counselor","knowsAbout":["Somatic therapy","Relational therapy","Nervous system regulation","Sound healing","Breathwork","LGBTQIA+ affirming therapy","Ethical non monogamy","Kink aware practice","Neurodivergent affirming care"]},"areaServed":[{"@type":"State","name":"Ohio"},{"@type":"State","name":"Arizona"},{"@type":"State","name":"Colorado"},{"@type":"Country","name":"United States"}],"priceRange":"$60-$150","hasOfferCatalog":{"@type":"OfferCatalog","name":"Offerings","itemListElement":[{"@type":"Offer","price":"150","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Somatic Therapy","serviceType":"Psychotherapy","areaServed":"OH, AZ, CO"}},{"@type":"Offer","price":"150","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Relational Therapy","serviceType":"Psychotherapy","areaServed":"OH, AZ, CO"}},{"@type":"Offer","price":"60","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Sound Healing","serviceType":"Wellness"}},{"@type":"Offer","price":"75","priceCurrency":"USD","itemOffered":{"@type":"Service","name":"Breathwork","serviceType":"Wellness"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Workshops","serviceType":"Wellness"}}]}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://rootedresonancetherapy.com/#website","name":"Rooted Resonance","alternateName":"Rooted Resonance Coaching & Therapy","url":"https://rootedresonancetherapy.com/","publisher":{"@id":"https://rootedresonancetherapy.com/#practice"}}</script>
 <!-- GA4. Deliberately NOT on contact.html: analytics has no business running on a

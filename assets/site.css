@@ -1,10 +1,11 @@
 /* Rooted Resonance design system */
 :root{
-  --ink:#0C1210;--ink-2:#16211B;--ink-3:#1F2C25;--ink-4:#28382E;
-  --cream:#EEEBE0;--cream-dim:rgba(238,235,224,.72);--cream-faint:rgba(238,235,224,.6);
+  --ink:#121A17;--ink-2:#19251F;--ink-3:#212F28;--ink-4:#2A3A30;
+  --cream:#EEEBE0;--cream-dim:rgba(238,235,224,.78);--cream-faint:rgba(238,235,224,.68);
   --moss:#7C9A73;--moss-soft:#9CB893;--forest:#3C5145;
   --clay:#C0714E;--clay-soft:#D9906E;--sage:#8D9E86;--gold:#D8B584;
   --rule:rgba(238,235,224,.17);
+  --ink-rgb:18,26,23;--ink-hi:#18231E;--cream-body:rgba(238,235,224,.88);--field-line:rgba(238,235,224,.4);--moss-deep:#4F6448;
   --display:'Cormorant Garamond',Georgia,serif;--body:'Jost',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -25,7 +26,7 @@ em{font-style:italic}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;
   justify-content:space-between;padding:24px 40px;transition:background .5s,padding .5s,backdrop-filter .5s}
-nav.solid{background:rgba(12,18,16,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:14px 40px;border-bottom:1px solid var(--rule)}
+nav.solid{background:rgba(var(--ink-rgb),.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:14px 40px;border-bottom:1px solid var(--rule)}
 .mark{display:inline-flex;align-items:center;gap:13px;font-family:var(--display);
   font-size:20px;letter-spacing:.16em;text-transform:uppercase}
 .mark .glyph{height:38px;width:auto;flex:none;display:block;
@@ -50,7 +51,7 @@ nav.solid .mark .glyph{height:31px}
 @media(max-width:1000px){
   /* the panel now carries the submenu items too, so it scrolls and starts
      below the bar instead of vertically centring a list that no longer fits */
-  .navlinks{position:fixed;inset:0;background:rgba(12,18,16,.985);backdrop-filter:blur(10px);
+  .navlinks{position:fixed;inset:0;background:rgba(var(--ink-rgb),.985);backdrop-filter:blur(10px);
     flex-direction:column;justify-content:flex-start;align-items:flex-start;
     gap:4px;font-size:15px;letter-spacing:.22em;
     padding:104px 34px 48px;overflow-y:auto;-webkit-overflow-scrolling:touch;
@@ -83,7 +84,7 @@ html.js .rv.in{opacity:1;transform:none}
 /* page head */
 main{flex:1}
 .phead{padding:172px 0 64px;position:relative;overflow:hidden}
-.phead{background:linear-gradient(180deg,#101915 0%,var(--ink) 100%);
+.phead{background:linear-gradient(180deg,var(--ink-hi) 0%,var(--ink) 100%);
   border-bottom:1px solid var(--rule)}
 .phead .glow{display:none}
 .phead-in{position:relative;z-index:2}
@@ -92,14 +93,14 @@ main{flex:1}
 .crumb{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-faint);margin-bottom:22px}
 .crumb a:hover{color:var(--cream-dim)}
 .crumb .cur{color:var(--moss-soft)}
-.crumb .sep{opacity:.45;margin:0 8px}
+.crumb .sep{opacity:.8;margin:0 8px}
 
 /* prose */
 .prose{padding-bottom:110px}
-.prose p{margin-bottom:24px;color:rgba(238,235,224,.84)}
+.prose p{margin-bottom:24px;color:var(--cream-body)}
 .prose h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin:52px 0 20px}
 .prose h3{font-size:1.3rem;margin:34px 0 14px;color:var(--cream)}
-.prose ul,.prose ol{margin:0 0 24px 22px;color:rgba(238,235,224,.84)}
+.prose ul,.prose ol{margin:0 0 24px 22px;color:var(--cream-body)}
 .prose li{margin-bottom:9px}
 .prose strong{font-weight:400;color:var(--cream)}
 .prose a.link{color:var(--moss-soft);border-bottom:1px solid rgba(156,184,147,.4)}
@@ -231,12 +232,13 @@ details.qa .a li{margin-bottom:8px}
 .field label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
   color:var(--moss-soft);margin-bottom:10px}
 .field input,.field select,.field textarea{
-  width:100%;background:var(--ink-2);border:1px solid var(--rule);border-radius:3px;
+  width:100%;background:var(--ink-2);border:1px solid var(--field-line);border-radius:3px;
   color:var(--cream);font-family:var(--body);font-weight:300;font-size:16px;
   padding:14px 16px;transition:border-color .3s,background .3s}
 .field textarea{min-height:170px;resize:vertical;line-height:1.6}
+.field ::placeholder{color:var(--cream-faint);opacity:1}
 .field input:focus,.field select:focus,.field textarea:focus{
-  outline:none;border-color:var(--moss);background:var(--ink-3)}
+  outline:none;border-color:var(--moss-soft);box-shadow:0 0 0 1px var(--moss-soft);background:var(--ink-3)}
 .field .hint{font-size:12.5px;color:var(--cream-faint);margin-top:8px;line-height:1.55}
 .notice{border:1px solid rgba(216,181,132,.32);background:rgba(216,181,132,.06);
   border-radius:3px;padding:16px 18px;font-size:13.5px;color:var(--cream-dim);
@@ -323,7 +325,7 @@ footer{border-top:1px solid var(--rule);padding:64px 0 40px;margin-top:auto}
    ============================================================ */
 .cream{background:var(--cream);color:#16211A}
 .cream h1,.cream h2,.cream h3,.cream h4{color:#16211A}
-.cream .eyebrow{color:#5B7053}
+.cream .eyebrow{color:var(--moss-deep)}
 .cream p{color:rgba(22,33,26,.74)}
 .cream a{color:#16211A}
 .cream .t blockquote{color:rgba(22,33,26,.82)}
@@ -425,7 +427,7 @@ img{max-width:100%}
 .cream .badge.well .pip{background:#4B6244}
 .cream .sec-head p{color:rgba(22,33,26,.7)}
 .cream .track-sub{color:rgba(22,33,26,.7)}
-.cream .track-head .avail{color:#5B7053}
+.cream .track-head .avail{color:var(--moss-deep)}
 .cream .prose p{color:rgba(22,33,26,.78)}
 .cream .prose strong{color:#16211A}
 .cream .prose blockquote{border-left-color:#A2593A;color:#16211A}
@@ -472,8 +474,8 @@ img{max-width:100%}
 /* --- mobile performance: blur and heavy compositing are the main cause of
    iOS reloading a tab under memory pressure --- */
 @media(max-width:1000px){
-  nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,18,16,.97)}
-  .navlinks{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0C1210}
+  nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(var(--ink-rgb),.97)}
+  .navlinks{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--ink)}
   .stage-rail::before{display:none}
 }
 @media(max-width:760px){
@@ -534,7 +536,7 @@ img{max-width:100%}
 .stagerow:hover,.stagerow:focus-visible{background:rgba(124,154,115,.07);padding-left:20px}
 .sr-num{
   font-family:var(--display);font-size:24px;letter-spacing:.06em;
-  color:var(--moss-soft);opacity:.75;transition:opacity .4s,color .4s;
+  color:var(--moss-soft);opacity:.85;transition:opacity .4s,color .4s;
 }
 .stagerow:hover .sr-num{opacity:1;color:var(--clay-soft)}
 .sr-body{display:block;padding-right:28px}
@@ -548,7 +550,7 @@ img{max-width:100%}
   color:var(--cream-faint);text-align:right;white-space:nowrap;
 }
 .sr-arw{
-  justify-self:end;color:var(--moss-soft);font-size:17px;opacity:.72;
+  justify-self:end;color:var(--moss-soft);font-size:17px;opacity:.9;
   transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .4s;
 }
 .stagerow:hover .sr-arw{transform:translateX(6px);opacity:1}

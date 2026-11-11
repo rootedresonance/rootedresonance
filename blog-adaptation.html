@@ -21,17 +21,18 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/media/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0C1210">
+<meta name="theme-color" content="#121A17">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0C1210;--ink-2:#16211B;--ink-3:#1F2C25;--ink-4:#28382E;
-  --cream:#EEEBE0;--cream-dim:rgba(238,235,224,.72);--cream-faint:rgba(238,235,224,.6);
+  --ink:#121A17;--ink-2:#19251F;--ink-3:#212F28;--ink-4:#2A3A30;
+  --cream:#EEEBE0;--cream-dim:rgba(238,235,224,.78);--cream-faint:rgba(238,235,224,.68);
   --moss:#7C9A73;--moss-soft:#9CB893;--forest:#3C5145;
   --clay:#C0714E;--clay-soft:#D9906E;--gold:#D8B584;
   --rule:rgba(238,235,224,.17);
+  --ink-rgb:18,26,23;--ink-hi:#18231E;--cream-body:rgba(238,235,224,.88);--field-line:rgba(238,235,224,.4);--moss-deep:#4F6448;
   --display:'Cormorant Garamond',Georgia,serif;--body:'Jost',system-ui,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -47,7 +48,7 @@ em{font-style:italic}
 
 nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;
   justify-content:space-between;padding:26px 40px;transition:.5s}
-nav.solid{background:rgba(12,18,16,.9);backdrop-filter:blur(18px);padding:16px 40px;border-bottom:1px solid var(--rule)}
+nav.solid{background:rgba(var(--ink-rgb),.9);backdrop-filter:blur(18px);padding:16px 40px;border-bottom:1px solid var(--rule)}
 .mark{display:inline-flex;align-items:center;gap:13px;font-family:var(--display);
   font-size:21px;letter-spacing:.16em;text-transform:uppercase}
 .mark .glyph{height:40px;width:auto;flex:none;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1),height .5s}
@@ -76,7 +77,7 @@ header.post h1{font-size:clamp(2.4rem,5.8vw,4.2rem)}
   text-transform:uppercase;color:var(--cream-faint)}
 
 article{padding-bottom:100px}
-article p{margin-bottom:26px;color:rgba(238,235,224,.84)}
+article p{margin-bottom:26px;color:var(--cream-body)}
 article h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:56px 0 22px}
 article .drop::first-letter{
   font-family:var(--display);float:left;font-size:4.6rem;line-height:.82;
@@ -86,7 +87,7 @@ article blockquote{
   margin:44px 0;padding-left:26px;border-left:1px solid var(--clay);
   font-family:var(--display);font-style:italic;font-size:1.55rem;line-height:1.42;color:var(--cream);
 }
-article ul{margin:0 0 26px 20px;color:rgba(238,235,224,.84)}
+article ul{margin:0 0 26px 20px;color:var(--cream-body)}
 article li{margin-bottom:10px}
 article strong{font-weight:400;color:var(--cream)}
 .rule{height:1px;background:var(--rule);margin:56px 0}
@@ -109,7 +110,7 @@ footer{border-top:1px solid var(--rule);padding:48px 0}
 .f-links{display:flex;gap:26px;flex-wrap:wrap}.f-links a:hover{color:var(--cream-dim)}
 
 </style>
-<link rel="stylesheet" href="assets/site.css?v=20261111">
+<link rel="stylesheet" href="assets/site.css?v=20261111b">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I spent years intellectualizing my problems.","description":"Knowing every trauma and every trigger did not change anything. What finally did was learning to listen to my body. From Annie Memmott, LPC.","image":"https://rootedresonancetherapy.com/media/annie-canyon.jpg","url":"https://rootedresonancetherapy.com/blog-adaptation","mainEntityOfPage":"https://rootedresonancetherapy.com/blog-adaptation","datePublished":"2026-08-07","dateModified":"2026-08-07","author":{"@type":"Person","name":"Annie Memmott","honorificSuffix":"LPC","url":"https://rootedresonancetherapy.com/about"},"publisher":{"@type":"Organization","@id":"https://rootedresonancetherapy.com/#practice","name":"Rooted Resonance Coaching & Therapy","logo":{"@type":"ImageObject","url":"https://rootedresonancetherapy.com/media/logo-full.png"}},"about":{"@type":"Service","name":"Somatic Therapy","url":"https://rootedresonancetherapy.com/somatic-therapy"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rootedresonancetherapy.com/"},{"@type":"ListItem","position":2,"name":"Journal","item":"https://rootedresonancetherapy.com/blog"},{"@type":"ListItem","position":3,"name":"I spent years intellectualizing my problems","item":"https://rootedresonancetherapy.com/blog-adaptation"}]}</script>
 <!-- GA4. Deliberately NOT on contact.html: analytics has no business running on a
