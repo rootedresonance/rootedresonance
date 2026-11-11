@@ -24,6 +24,40 @@ TEMPLATE_SRC = os.path.join(ROOT, 'blog-adaptation.html')
 
 STAGE_NUMERALS = {"Awaken": "I", "Understand": "II", "Reconnect": "III",
                   "Become": "IV", "Relate": "V"}
+
+# Each post closes with a pointer to the offering that matches its stage, so
+# readers who recognize themselves have a next step and search engines see
+# the post and the service page as related. Posts with no stage get the
+# general version.
+RELATED = {
+    "Awaken": ('If something here landed, the first step is small: '
+               '<a class="link" href="/contact">send a short note</a>. You do not need to know '
+               'which offering you want. See <a class="link" href="/services">all offerings</a> '
+               'if you would like to look around first.'),
+    "Understand": ('This is the ground we cover in <a class="link" href="/somatic-therapy">somatic '
+                   'therapy</a>, by telehealth for residents of Ohio, Arizona and Colorado. '
+                   'The first step is a <a class="link" href="/contact">short conversation</a>, at no cost.'),
+    "Become": ('This is the ground we cover in <a class="link" href="/somatic-therapy">somatic '
+               'therapy</a>, by telehealth for residents of Ohio, Arizona and Colorado. '
+               'The first step is a <a class="link" href="/contact">short conversation</a>, at no cost.'),
+    "Reconnect": ('If talking is not the way in right now, <a class="link" href="/sound-healing">sound '
+                  'healing</a> and <a class="link" href="/breathwork">breathwork</a> work on this '
+                  'directly. Both are wellness services, open to anyone. If you are in Ohio, Arizona '
+                  'or Colorado and want therapy, <a class="link" href="/somatic-therapy">somatic '
+                  'therapy</a> picks up the same thread.'),
+    "Relate": ('Most of what happens in <a class="link" href="/relational-therapy">relational '
+               'therapy</a> looks like this, for people in relationships of any shape and people '
+               'between them. Therapy is by telehealth for residents of Ohio, Arizona and Colorado. '
+               '<a class="link" href="/workshops">Workshops</a> are open to anyone.'),
+}
+RELATED_DEFAULT = ('Annie Memmott, LPC, offers <a class="link" href="/somatic-therapy">somatic</a> and '
+                   '<a class="link" href="/relational-therapy">relational therapy</a> by telehealth in '
+                   'Ohio, Arizona and Colorado. <a class="link" href="/contact">Reach out</a> to start '
+                   'with a short conversation.')
+SERVICE_CRUMB = {"Understand": ("Somatic Therapy", "somatic-therapy"),
+                 "Become": ("Somatic Therapy", "somatic-therapy"),
+                 "Reconnect": ("Sound Healing", "sound-healing"),
+                 "Relate": ("Relational Therapy", "relational-therapy")}
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -190,8 +224,38 @@ def build_post(p):
                    '<meta %s content="%s">' % (attr, esc(full)), s)
     s = re.sub(r'<link rel="canonical" href="[^"]*">', '<link rel="canonical" href="%s">' % url, s)
     s = re.sub(r'<meta property="og:url" content="[^"]*">', '<meta property="og:url" content="%s">' % url, s)
-    s = re.sub(r'"headline":"[^"]*"', '"headline":%s' % json.dumps(p['title']), s)
-    s = re.sub(r'"datePublished":"[^"]*"', '"datePublished":"%s"' % p['date'], s)
+    s = re.sub(r'<meta property="og:type" content="[^"]*">', '<meta property="og:type" content="article">', s)
+
+    # Structured data is rebuilt whole for every post, so no field can carry
+    # over from the page used as the shell.
+    posting = {
+        "@context": "https://schema.org", "@type": "BlogPosting",
+        "headline": p['title'], "description": p['metaDescription'],
+        "image": BASE + "media/annie-canyon.jpg",
+        "url": url, "mainEntityOfPage": url,
+        "datePublished": p['date'], "dateModified": p.get('updated') or p['date'],
+        "author": {"@type": "Person", "name": "Annie Memmott", "honorificSuffix": "LPC",
+                   "url": BASE + "about"},
+        "publisher": {"@type": "Organization", "@id": BASE + "#practice",
+                      "name": "Rooted Resonance Coaching & Therapy",
+                      "logo": {"@type": "ImageObject", "url": BASE + "media/logo-full.png"}},
+    }
+    if p.get('stage') in SERVICE_CRUMB:
+        posting["about"] = {"@type": "Service", "name": SERVICE_CRUMB[p['stage']][0],
+                            "url": BASE + SERVICE_CRUMB[p['stage']][1]}
+    crumbs = {
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": "Journal", "item": BASE + "blog"},
+            {"@type": "ListItem", "position": 3, "name": title, "item": url},
+        ],
+    }
+    ld = ('<script type="application/ld+json">%s</script>\n<script type="application/ld+json">%s</script>'
+          % (json.dumps(posting, ensure_ascii=False, separators=(',', ':')),
+             json.dumps(crumbs, ensure_ascii=False, separators=(',', ':'))))
+    s = re.sub(r'(?:<script type="application/ld\+json">.*?</script>\s*)+',
+               lambda _: ld + '\n', s, count=1, flags=re.S)
 
     header = (
       '<header class="post">\n  <div class="wrap col">\n'
@@ -208,8 +272,10 @@ def build_post(p):
         endnote = ('\n\n    <div class="rule"></div>\n\n    <div class="endnote">\n'
                    '      <div class="k">%s</div>\n      <p>%s</p>\n    </div>'
                    % (esc(p['endnoteTitle']), esc(p['endnoteBody'])))
-    article = ('<article>\n  <div class="wrap col">\n%s%s\n  </div>\n</article>'
-               % (render_body(p['content']), endnote))
+    related = ('\n\n    <p class="related">%s</p>'
+               % RELATED.get(p.get('stage', ''), RELATED_DEFAULT))
+    article = ('<article>\n  <div class="wrap col">\n%s%s%s\n  </div>\n</article>'
+               % (render_body(p['content']), endnote, related))
     s = re.sub(r'<article>.*?</article>', lambda _: article, s, flags=re.S)
     return s
 
