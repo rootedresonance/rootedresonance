@@ -24,6 +24,8 @@ Overview: /framework
 - Relational Therapy, $150. For people in and out of relationships of all kinds. /relational-therapy
 - Online therapy: both therapies are by telehealth for residents of Ohio, Arizona and Colorado, with
   the accepted insurance list. /online-therapy
+  By state, with that state's insurance, time zone and crisis line: /online-therapy-ohio,
+  /online-therapy-arizona, /online-therapy-colorado
 - Queer, kink and poly affirming therapy: what that means in practice with Annie. /queer-kink-affirming-therapy
 - Therapy for people pleasing: for people who learned to earn love by adapting, and the somatic and
   relational work Annie does with it. /people-pleasing-therapy
